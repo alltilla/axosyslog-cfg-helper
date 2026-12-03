@@ -24,9 +24,10 @@ jobs:
 
       - name: Setup environment
         run: |
+          apt-get update
+          apt-get install -y bison
           python3 -m pip install poetry
           make venv
-          make bison
 
       - name: pytest
         run: make pytest
