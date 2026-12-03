@@ -1,8 +1,6 @@
 ROOT_DIR=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 SOURCEDIRS=$(ROOT_DIR)/axosyslog_cfg_helper $(ROOT_DIR)/tests
 
-BISON_INSTALL_PATH := /usr/local
-
 AXOSYSLOG_VERSION := 4.30.0
 AXOSYSLOG_RELEASE_URL := https://github.com/axoflow/axosyslog/releases/tag/axosyslog-$(AXOSYSLOG_VERSION)
 AXOSYSLOG_TARBALL_URL := https://github.com/axoflow/axosyslog/releases/download/axosyslog-$(AXOSYSLOG_VERSION)/axosyslog-$(AXOSYSLOG_VERSION).tar.gz
@@ -11,11 +9,6 @@ DATABASE_FILE := $(ROOT_DIR)/axosyslog_cfg_helper/axosyslog-cfg-helper.db
 WORKING_DIR := $(ROOT_DIR)/working-dir
 AXOSYSLOG_WORKING_DIR := $(WORKING_DIR)/axosyslog-source
 AXOSYSLOG_TARBALL := $(WORKING_DIR)/axosyslog.tar.gz
-
-bison:
-	wget https://ftp.gnu.org/gnu/bison/bison-3.7.6.tar.gz -O /tmp/bison.tar.gz
-	tar -xzf /tmp/bison.tar.gz -C /tmp
-	cd /tmp/bison-3.7.6 && ./configure --prefix=$(BISON_INSTALL_PATH) --disable-nls && make -j && make install
 
 venv:
 	poetry install
